@@ -1,0 +1,24 @@
+{
+	"name": "json4d",
+	"description": "High-performance JSON manipulation library for Delphi with fluent syntax, path indexing and Clean Architecture.",
+	"version": "0.1.0-alpha.1",
+	"homepage": "https://github.com/gabrielcb08/json4d",
+	"mainsrc": "./src",
+	"projects": [
+		"./packages/Delphi12/Json4D.dproj",
+		"./tests/Json4D.Tests/Json4D.Tests.dproj",
+		"./samples/BasicUsage/BasicUsage.dproj",
+		"./samples/SafeRead/SafeRead.dproj",
+		"./samples/Benchmark/Benchmark.dproj",
+		"./samples/CompiledPath/CompiledPath.dproj",
+		"./samples/FormUsage/FormUsage.dproj",
+		"./packages/Delphi12/dclJson4D.dproj"
+	],
+	"dependencies": {
+		"github.com/VSoftTechnologies/DUnitX": "^1.0.0",
+		"github.com/andriwsluna/Spring4D": "v1.0.1"
+	},
+	"scripts": {
+		"postinstall": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/boss-build.ps1"
+	}
+}

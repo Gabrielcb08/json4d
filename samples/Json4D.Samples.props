@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <!-- Resolve Spring4D root: env var tem prioridade, senão usa o diretório instalado pelo Boss -->
+    <Json4DSpring4DRoot Condition="'$(Json4D_Spring4DPath)'!=''">$(Json4D_Spring4DPath)</Json4DSpring4DRoot>
+    <Json4DSpring4DRoot Condition="'$(Json4DSpring4DRoot)'==''">$(MSBuildThisFileDirectory)..\modules\spring4d\repo\Source</Json4DSpring4DRoot>
+    <Json4DSpring4DSearchPath>$(Json4DSpring4DRoot);$(Json4DSpring4DRoot)\Base;$(Json4DSpring4DRoot)\Base\Collections;$(Json4DSpring4DRoot)\Base\Logging;$(Json4DSpring4DRoot)\Base\Patches;$(Json4DSpring4DRoot)\Base\Patterns;$(Json4DSpring4DRoot)\Core;$(Json4DSpring4DRoot)\Core\Container;$(Json4DSpring4DRoot)\Core\Interception;$(Json4DSpring4DRoot)\Core\Logging;$(Json4DSpring4DRoot)\Core\Mocking;$(Json4DSpring4DRoot)\Core\Services;$(Json4DSpring4DRoot)\Data;$(Json4DSpring4DRoot)\Extensions;$(Json4DSpring4DRoot)\Persistence</Json4DSpring4DSearchPath>
+    <Json4DExamplesExtraSearchPath Condition="'$(Json4D_ExamplesExtraSearchPath)'!=''">$(Json4D_ExamplesExtraSearchPath)</Json4DExamplesExtraSearchPath>
+  </PropertyGroup>
+  <PropertyGroup>
+    <DCC_UnitSearchPath>$(DCC_UnitSearchPath);$(Json4DSpring4DSearchPath);$(Json4DExamplesExtraSearchPath)</DCC_UnitSearchPath>
+  </PropertyGroup>
+</Project>

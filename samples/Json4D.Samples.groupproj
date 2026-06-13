@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{BA0BF390-35A2-4569-B61B-0B0FA4C4CC4D}</ProjectGuid>
+        <Config Condition="'$(Config)'==''">Release</Config>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="BasicUsage\BasicUsage.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Benchmark\Benchmark.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="CompiledPath\CompiledPath.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="FormUsage\FormUsage.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="SafeRead\SafeRead.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="BasicUsage">
+        <MSBuild Projects="BasicUsage\BasicUsage.dproj"/>
+    </Target>
+    <Target Name="BasicUsage:Clean">
+        <MSBuild Projects="BasicUsage\BasicUsage.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicUsage:Make">
+        <MSBuild Projects="BasicUsage\BasicUsage.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Benchmark">
+        <MSBuild Projects="Benchmark\Benchmark.dproj"/>
+    </Target>
+    <Target Name="Benchmark:Clean">
+        <MSBuild Projects="Benchmark\Benchmark.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Benchmark:Make">
+        <MSBuild Projects="Benchmark\Benchmark.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="CompiledPath">
+        <MSBuild Projects="CompiledPath\CompiledPath.dproj"/>
+    </Target>
+    <Target Name="CompiledPath:Clean">
+        <MSBuild Projects="CompiledPath\CompiledPath.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="CompiledPath:Make">
+        <MSBuild Projects="CompiledPath\CompiledPath.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FormUsage">
+        <MSBuild Projects="FormUsage\FormUsage.dproj"/>
+    </Target>
+    <Target Name="FormUsage:Clean">
+        <MSBuild Projects="FormUsage\FormUsage.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FormUsage:Make">
+        <MSBuild Projects="FormUsage\FormUsage.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="SafeRead">
+        <MSBuild Projects="SafeRead\SafeRead.dproj"/>
+    </Target>
+    <Target Name="SafeRead:Clean">
+        <MSBuild Projects="SafeRead\SafeRead.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="SafeRead:Make">
+        <MSBuild Projects="SafeRead\SafeRead.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="BasicUsage;Benchmark;CompiledPath;FormUsage;SafeRead"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="BasicUsage:Clean;Benchmark:Clean;CompiledPath:Clean;FormUsage:Clean;SafeRead:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="BasicUsage:Make;Benchmark:Make;CompiledPath:Make;FormUsage:Make;SafeRead:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Common.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Common.Targets')"/>
+</Project>

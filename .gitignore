@@ -1,0 +1,107 @@
+# Delphi build artifacts
+*.dcu
+*.dcp
+*.bpl
+*.drc
+*.map
+*.rsm
+*.identcache
+*.tvsconfig
+*.local
+*.stat
+
+# Executables and libraries
+*.exe
+*.dll
+
+# C++ Builder artifacts
+*.obj
+*.hpp
+*.ilc
+*.ild
+*.ilf
+*.ils
+*.o
+
+# Delphi history and caches
+__history/
+*.~*
+*.ddp
+*.dsk
+*.tmp
+*.bak
+*.backup
+*.orig
+*.rej
+
+# IDE and workspace
+.vscode/*.code-workspace
+.vscode/
+.idea/
+*.code-workspace
+*.local
+*.launch
+*.launch.json
+
+# Test and tool outputs
+coverage/
+reports/
+*.log
+dunitx-results.xml
+*.out
+*.err
+
+# Local environment and secrets
+.env
+.env.*
+*.env
+*.secret
+*.secrets
+*.token
+*.apikey
+*.api-key
+*.key
+*.pem
+*.crt
+*.cer
+*.pfx
+*.p12
+*.jks
+*.keystore
+
+# Local databases and exports
+*.db
+*.sqlite
+*.sqlite3
+*.sdf
+*.mdb
+*.accdb
+*.ldf
+*.mdf
+*.dump
+*.sql
+*.csv
+*.tsv
+*.xlsx
+*.xls
+
+# Project build output folders
+**/build/
+**/dist/
+**/out/
+**/bin/
+
+# Vendored dependencies that should not be committed to this package repo
+modules/
+
+# Claude Code local settings (personal developer config)
+.claude/
+
+# Delphi LSP cache (IDE-generated, machine-specific)
+*.delphilsp.json
+
+# Boss packages
+boss-lock.json
+
+# Build artifacts produced by scripts/boss-build.ps1 (boss postinstall)
+bin/

@@ -1,0 +1,72 @@
+package Json4D;
+
+{$R *.res}
+{$IFDEF IMPLICITBUILDING This IFDEF should not be used by users}
+{$ALIGN 8}
+{$ASSERTIONS ON}
+{$BOOLEVAL OFF}
+{$DEBUGINFO OFF}
+{$EXTENDEDSYNTAX ON}
+{$IMPORTEDDATA ON}
+{$IOCHECKS ON}
+{$LOCALSYMBOLS ON}
+{$LONGSTRINGS ON}
+{$OPENSTRINGS ON}
+{$OPTIMIZATION OFF}
+{$OVERFLOWCHECKS ON}
+{$RANGECHECKS ON}
+{$REFERENCEINFO ON}
+{$SAFEDIVIDE OFF}
+{$STACKFRAMES ON}
+{$TYPEDADDRESS OFF}
+{$VARSTRINGCHECKS ON}
+{$WRITEABLECONST OFF}
+{$MINENUMSIZE 1}
+{$IMAGEBASE $400000}
+{$DEFINE DEBUG}
+{$ENDIF IMPLICITBUILDING}
+{$DESCRIPTION 'Json4D Runtime Package'}
+{$RUNONLY}
+{$IMPLICITBUILD OFF}
+
+requires
+  rtl;
+
+contains
+  Json4D in '..\..\src\Json4D.pas',
+  Json4D.Core.Types in '..\..\src\01 - Core\Json4D.Core.Types.pas',
+  Json4D.Core.Exceptions in '..\..\src\01 - Core\Json4D.Core.Exceptions.pas',
+  Json4D.Core.Paths in '..\..\src\01 - Core\Json4D.Core.Paths.pas',
+  Json4D.Presentation.Serialization.Attributes in '..\..\src\04 - Presentation\Serialization\Json4D.Presentation.Serialization.Attributes.pas',
+  Json4D.Presentation.Serialization.RttiHelper in '..\..\src\04 - Presentation\Serialization\Json4D.Presentation.Serialization.RttiHelper.pas',
+  Json4D.Contracts.IJsonValue in '..\..\src\02 - Contracts\Json4D.Contracts.IJsonValue.pas',
+  Json4D.Contracts.IJsonArrayValue in '..\..\src\02 - Contracts\Json4D.Contracts.IJsonArrayValue.pas',
+  Json4D.Contracts.IJsonObjectValue in '..\..\src\02 - Contracts\Json4D.Contracts.IJsonObjectValue.pas',
+  Json4D.Contracts.IJsonDocument in '..\..\src\02 - Contracts\Json4D.Contracts.IJsonDocument.pas',
+  Json4D.Contracts.IJsonCompiledPath in '..\..\src\02 - Contracts\Json4D.Contracts.IJsonCompiledPath.pas',
+  Json4D.Contracts.IJsonPathCompiler in '..\..\src\02 - Contracts\Json4D.Contracts.IJsonPathCompiler.pas',
+  Json4D.Contracts.IJsonPathIndex in '..\..\src\02 - Contracts\Json4D.Contracts.IJsonPathIndex.pas',
+  Json4D.Contracts.IJsonPathIndexFactory in '..\..\src\02 - Contracts\Json4D.Contracts.IJsonPathIndexFactory.pas',
+  Json4D.Contracts.IJsonParser in '..\..\src\02 - Contracts\Json4D.Contracts.IJsonParser.pas',
+  Json4D.Contracts.IJsonValueFactory in '..\..\src\02 - Contracts\Json4D.Contracts.IJsonValueFactory.pas',
+  Json4D.Infrastructure.Indexing.JsonCompiledPath in '..\..\src\03 - Infrastructure\Indexing\Json4D.Infrastructure.Indexing.JsonCompiledPath.pas',
+  Json4D.Infrastructure.Indexing.JsonDocument in '..\..\src\03 - Infrastructure\Indexing\Json4D.Infrastructure.Indexing.JsonDocument.pas',
+  Json4D.Infrastructure.Indexing.JsonPathCompiler in '..\..\src\03 - Infrastructure\Indexing\Json4D.Infrastructure.Indexing.JsonPathCompiler.pas',
+  Json4D.Infrastructure.Indexing.JsonPathIndex in '..\..\src\03 - Infrastructure\Indexing\Json4D.Infrastructure.Indexing.JsonPathIndex.pas',
+  Json4D.Infrastructure.Indexing.JsonPathIndexFactory in '..\..\src\03 - Infrastructure\Indexing\Json4D.Infrastructure.Indexing.JsonPathIndexFactory.pas',
+  Json4D.Infrastructure.SystemJson.JsonValueBase in '..\..\src\03 - Infrastructure\SystemJson\Json4D.Infrastructure.SystemJson.JsonValueBase.pas',
+  Json4D.Infrastructure.SystemJson.JsonArrayValue in '..\..\src\03 - Infrastructure\SystemJson\Json4D.Infrastructure.SystemJson.JsonArrayValue.pas',
+  Json4D.Infrastructure.SystemJson.JsonBooleanValue in '..\..\src\03 - Infrastructure\SystemJson\Json4D.Infrastructure.SystemJson.JsonBooleanValue.pas',
+  Json4D.Infrastructure.SystemJson.JsonNullValue in '..\..\src\03 - Infrastructure\SystemJson\Json4D.Infrastructure.SystemJson.JsonNullValue.pas',
+  Json4D.Infrastructure.SystemJson.JsonNumberValue in '..\..\src\03 - Infrastructure\SystemJson\Json4D.Infrastructure.SystemJson.JsonNumberValue.pas',
+  Json4D.Infrastructure.SystemJson.JsonObjectValue in '..\..\src\03 - Infrastructure\SystemJson\Json4D.Infrastructure.SystemJson.JsonObjectValue.pas',
+  Json4D.Infrastructure.SystemJson.JsonParser in '..\..\src\03 - Infrastructure\SystemJson\Json4D.Infrastructure.SystemJson.JsonParser.pas',
+  Json4D.Infrastructure.SystemJson.JsonStringValue in '..\..\src\03 - Infrastructure\SystemJson\Json4D.Infrastructure.SystemJson.JsonStringValue.pas',
+  Json4D.Infrastructure.SystemJson.JsonValueFactory in '..\..\src\03 - Infrastructure\SystemJson\Json4D.Infrastructure.SystemJson.JsonValueFactory.pas',
+  Json4D.Presentation.Facades.TJson in '..\..\src\04 - Presentation\Facades\Json4D.Presentation.Facades.TJson.pas',
+  Json4D.Presentation.Variants.TJsonVariantType in '..\..\src\04 - Presentation\Variants\Json4D.Presentation.Variants.TJsonVariantType.pas',
+  Json4D.Presentation.Wrappers.TJsonValue in '..\..\src\04 - Presentation\Wrappers\Json4D.Presentation.Wrappers.TJsonValue.pas',
+  Json4D.Presentation.Proxies.TJsonInterfaceProxy in '..\..\src\04 - Presentation\Proxies\Json4D.Presentation.Proxies.TJsonInterfaceProxy.pas',
+  Json4D.Presentation.Proxies.TJsonInterfaceSerializer in '..\..\src\04 - Presentation\Proxies\Json4D.Presentation.Proxies.TJsonInterfaceSerializer.pas',
+  Json4D.Presentation.Components.TJson4D in '..\..\src\04 - Presentation\Components\Json4D.Presentation.Components.TJson4D.pas';
+end.

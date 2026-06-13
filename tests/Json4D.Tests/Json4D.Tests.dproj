@@ -1,0 +1,109 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{F5CC09BC-2CD9-4AA8-8DF7-3A2A83D4D80C}</ProjectGuid>
+        <ProjectVersion>20.1</ProjectVersion>
+        <FrameworkType>VCL</FrameworkType>
+        <MainSource>Json4D.Tests.dpr</MainSource>
+        <Base>True</Base>
+        <Config Condition="'$(Config)'==''">Debug</Config>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
+        <TargetedPlatforms>1</TargetedPlatforms>
+        <AppType>Application</AppType>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Debug' or '$(Cfg_1)'!=''">
+        <Cfg_1>true</Cfg_1>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="('$(Platform)'=='Win32' and '$(Cfg_1)'=='true') or '$(Cfg_1_Win32)'!=''">
+        <Cfg_1_Win32>true</Cfg_1_Win32>
+        <CfgParent>Cfg_1</CfgParent>
+        <Cfg_1>true</Cfg_1>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Release' or '$(Cfg_2)'!=''">
+        <Cfg_2>true</Cfg_2>
+        <CfgParent>Base</CfgParent>
+        <Base>true</Base>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Base)'!=''">
+        <DCC_UnitSearchPath>..\..\src;..\..\src\01 - Core;..\..\src\02 - Application;..\..\src\02 - Application\UseCases;..\..\src\02 - Contracts;..\..\src\03 - Infrastructure;..\..\src\03 - Infrastructure\Indexing;..\..\src\03 - Infrastructure\SystemJson;..\..\src\04 - Presentation;..\..\src\04 - Presentation\Facades;..\..\src\04 - Presentation\Proxies;..\..\src\04 - Presentation\Variants;$\(MSBuildProjectDirectory\)\..\..\src\04 - Presentation\Wrappers;..\..\src\05 - IoC;..\..\modules\spring4d\Source;..\..\modules\spring4d\Source\Base;..\..\modules\spring4d\Source\Base\Collections;..\..\modules\spring4d\Source\Base\Logging;..\..\modules\spring4d\Source\Base\Patches;..\..\modules\spring4d\Source\Base\Patterns;..\..\modules\spring4d\Source\Core;..\..\modules\spring4d\Source\Core\Container;..\..\modules\spring4d\Source\Core\Interception;..\..\modules\spring4d\Source\Core\Logging;..\..\modules\spring4d\Source\Core\Mocking;..\..\modules\spring4d\Source\Core\Services;..\..\modules\spring4d\Source\Data;..\..\modules\spring4d\Source\Extensions;..\..\modules\spring4d\Source\Persistence;..\..\modules\DUnitX\Source;.;Application;Infrastructure;Performance;UI;$(DCC_UnitSearchPath);..\..\modules\.dcp;..\..\..\modules\.dcp;..\..\modules\.dcu;..\..\..\modules\.dcu;..\..\modules;..\..\..\modules;..\..\modules\DUnitX\Examples;..\..\..\modules\DUnitX\Examples;..\..\modules\DUnitX\Expert;..\..\..\modules\DUnitX\Expert;..\..\..\modules\DUnitX\Source;..\..\modules\DUnitX\Tests;..\..\..\modules\DUnitX\Tests;..\..\modules\spring4d\Build\Source;..\..\..\modules\spring4d\Build\Source;..\..\modules\spring4d\Marshmallow\Demos\GettingStarted\Source;..\..\..\modules\spring4d\Marshmallow\Demos\GettingStarted\Source;..\..\modules\spring4d\Marshmallow\Demos\GettingStarted\Views;..\..\..\modules\spring4d\Marshmallow\Demos\GettingStarted\Views;..\..\modules\spring4d\Marshmallow\External\CodeGenerator\Source;..\..\..\modules\spring4d\Marshmallow\External\CodeGenerator\Source;..\..\modules\spring4d\Marshmallow\External\MongoDB;..\..\..\modules\spring4d\Marshmallow\External\MongoDB;..\..\modules\spring4d\Marshmallow\External\SQLite3;..\..\..\modules\spring4d\Marshmallow\External\SQLite3;..\..\modules\spring4d\Marshmallow\Test;..\..\..\modules\spring4d\Marshmallow\Test;..\..\modules\spring4d\Samples\AdvancedDependencyInjection\EventDrivenArchitecture;..\..\..\modules\spring4d\Samples\AdvancedDependencyInjection\EventDrivenArchitecture;..\..\modules\spring4d\Samples\IntroToDependencyInjection\1-StartingOut;..\..\..\modules\spring4d\Samples\IntroToDependencyInjection\1-StartingOut;..\..\modules\spring4d\Samples\IntroToDependencyInjection\10-InterceptorInjection;..\..\..\modules\spring4d\Samples\IntroToDependencyInjection\10-InterceptorInjection;..\..\modules\spring4d\Samples\IntroToDependencyInjection\2-MoveToInterfaces;..\..\..\modules\spring4d\Samples\IntroToDependencyInjection\2-MoveToInterfaces;..\..\modules\spring4d\Samples\IntroToDependencyInjection\3-ConstructorInjection;..\..\..\modules\spring4d\Samples\IntroToDependencyInjection\3-ConstructorInjection;..\..\modules\spring4d\Samples\IntroToDependencyInjection\4-UseMocks;..\..\..\modules\spring4d\Samples\IntroToDependencyInjection\4-UseMocks;..\..\modules\spring4d\Samples\IntroToDependencyInjection\5-IsolateInterfaces;..\..\..\modules\spring4d\Samples\IntroToDependencyInjection\5-IsolateInterfaces;..\..\modules\spring4d\Samples\IntroToDependencyInjection\6-UseContainer;..\..\..\modules\spring4d\Samples\IntroToDependencyInjection\6-UseContainer;..\..\modules\spring4d\Samples\IntroToDependencyInjection\7-CustomConstructor;..\..\..\modules\spring4d\Samples\IntroToDependencyInjection\7-CustomConstructor;..\..\modules\spring4d\Samples\IntroToDependencyInjection\8-FieldInjection;..\..\..\modules\spring4d\Samples\IntroToDependencyInjection\8-FieldInjection;..\..\modules\spring4d\Samples\IntroToDependencyInjection\9-DecoratorInjection;..\..\..\modules\spring4d\Samples\IntroToDependencyInjection\9-DecoratorInjection;..\..\modules\spring4d\Samples\SOLP Demo\Models;..\..\..\modules\spring4d\Samples\SOLP Demo\Models;..\..\modules\spring4d\Samples\SOLP Demo;..\..\..\modules\spring4d\Samples\SOLP Demo;..\..\modules\spring4d\Samples\SOLP Demo\Services;..\..\..\modules\spring4d\Samples\SOLP Demo\Services;..\..\modules\spring4d\Samples\SOLP Demo\ViewModels;..\..\..\modules\spring4d\Samples\SOLP Demo\ViewModels;..\..\modules\spring4d\Samples\SOLP Demo\Views;..\..\..\modules\spring4d\Samples\SOLP Demo\Views;..\..\modules\spring4d\Samples\SpringDemos\Demo.AutoMocking;..\..\..\modules\spring4d\Samples\SpringDemos\Demo.AutoMocking;..\..\modules\spring4d\Samples\SpringDemos\Demo.Collections;..\..\..\modules\spring4d\Samples\SpringDemos\Demo.Collections;..\..\modules\spring4d\Samples\SpringDemos\Demo.CppInterop;..\..\..\modules\spring4d\Samples\SpringDemos\Demo.CppInterop;..\..\modules\spring4d\Samples\SpringDemos\Demo.FMX.Simple;..\..\..\modules\spring4d\Samples\SpringDemos\Demo.FMX.Simple;..\..\modules\spring4d\Samples\SpringDemos\Demo.General;..\..\..\modules\spring4d\Samples\SpringDemos\Demo.General;..\..\modules\spring4d\Samples\SpringDemos\Demo.Patterns\Factory;..\..\..\modules\spring4d\Samples\SpringDemos\Demo.Patterns\Factory;..\..\modules\spring4d\Samples\SpringDemos\Demo.Patterns\Observer;..\..\..\modules\spring4d\Samples\SpringDemos\Demo.Patterns\Observer;..\..\..\modules\spring4d\Source\Base\Collections;..\..\..\modules\spring4d\Source\Base\Logging;..\..\..\modules\spring4d\Source\Base\Patches;..\..\..\modules\spring4d\Source\Base\Patterns;..\..\..\modules\spring4d\Source\Base;..\..\..\modules\spring4d\Source\Core\Container;..\..\..\modules\spring4d\Source\Core\Interception;..\..\..\modules\spring4d\Source\Core\Logging;..\..\..\modules\spring4d\Source\Core\Mocking;..\..\..\modules\spring4d\Source\Core\Services;..\..\modules\spring4d\Source\Data\ObjectDataSet;..\..\..\modules\spring4d\Source\Data\ObjectDataSet;..\..\modules\spring4d\Source\Extensions\Cryptography;..\..\..\modules\spring4d\Source\Extensions\Cryptography;..\..\modules\spring4d\Source\Extensions\Utils;..\..\..\modules\spring4d\Source\Extensions\Utils;..\..\modules\spring4d\Source\Persistence\Adapters;..\..\..\modules\spring4d\Source\Persistence\Adapters;..\..\modules\spring4d\Source\Persistence\Core;..\..\..\modules\spring4d\Source\Persistence\Core;..\..\modules\spring4d\Source\Persistence\Criteria;..\..\..\modules\spring4d\Source\Persistence\Criteria;..\..\modules\spring4d\Source\Persistence\Mapping;..\..\..\modules\spring4d\Source\Persistence\Mapping;..\..\modules\spring4d\Source\Persistence\SQL;..\..\..\modules\spring4d\Source\Persistence\SQL;..\..\..\modules\spring4d\Source;..\..\modules\spring4d\Tests\Source\Base;..\..\..\modules\spring4d\Tests\Source\Base;..\..\modules\spring4d\Tests\Source\Core;..\..\..\modules\spring4d\Tests\Source\Core;..\..\modules\spring4d\Tests\Source\Extensions;..\..\..\modules\spring4d\Tests\Source\Extensions;..\..\modules\spring4d\Tests\Source;..\..\..\modules\spring4d\Tests\Source;..\..\modules\spring4d\Tests\Source\Persistence;..\..\..\modules\spring4d\Tests\Source\Persistence;..\..\modules\spring4d\Tests\Source\dUnit;..\..\..\modules\spring4d\Tests\Source\dUnit;..\..\modules\spring4d\Tests;..\..\..\modules\spring4d\Tests;..\..\modules\spring4d\repo\Source\Base\Collections;..\..\..\modules\spring4d\repo\Source\Base\Collections;..\..\modules\spring4d\repo\Source\Base\Logging;..\..\..\modules\spring4d\repo\Source\Base\Logging;..\..\modules\spring4d\repo\Source\Base\Patches;..\..\..\modules\spring4d\repo\Source\Base\Patches;..\..\modules\spring4d\repo\Source\Base\Patterns;..\..\..\modules\spring4d\repo\Source\Base\Patterns;..\..\modules\spring4d\repo\Source\Base;..\..\..\modules\spring4d\repo\Source\Base;..\..\modules\spring4d\repo\Source\Core\Container;..\..\..\modules\spring4d\repo\Source\Core\Container;..\..\modules\spring4d\repo\Source\Core\Interception;..\..\..\modules\spring4d\repo\Source\Core\Interception;..\..\modules\spring4d\repo\Source\Core\Logging;..\..\..\modules\spring4d\repo\Source\Core\Logging;..\..\modules\spring4d\repo\Source\Core\Mocking;..\..\..\modules\spring4d\repo\Source\Core\Mocking;..\..\modules\spring4d\repo\Source\Core\Services;..\..\..\modules\spring4d\repo\Source\Core\Services;..\..\modules\spring4d\repo\Source\Data\ObjectDataSet;..\..\..\modules\spring4d\repo\Source\Data\ObjectDataSet;..\..\modules\spring4d\repo\Source\Extensions\Cryptography;..\..\..\modules\spring4d\repo\Source\Extensions\Cryptography;..\..\modules\spring4d\repo\Source\Extensions\Utils;..\..\..\modules\spring4d\repo\Source\Extensions\Utils;..\..\modules\spring4d\repo\Source\Persistence\Adapters;..\..\..\modules\spring4d\repo\Source\Persistence\Adapters;..\..\modules\spring4d\repo\Source\Persistence\Core;..\..\..\modules\spring4d\repo\Source\Persistence\Core;..\..\modules\spring4d\repo\Source\Persistence\Criteria;..\..\..\modules\spring4d\repo\Source\Persistence\Criteria;..\..\modules\spring4d\repo\Source\Persistence\Mapping;..\..\..\modules\spring4d\repo\Source\Persistence\Mapping;..\..\modules\spring4d\repo\Source\Persistence\SQL;..\..\..\modules\spring4d\repo\Source\Persistence\SQL;..\..\modules\spring4d\repo\Source;..\..\..\modules\spring4d\repo\Source</DCC_UnitSearchPath>
+        <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;Winapi;$(DCC_Namespace)</DCC_Namespace>
+        <DCC_DcuOutput>build\$(Platform)\$(Config)\dcu</DCC_DcuOutput>
+        <DCC_ExeOutput>build\$(Platform)\$(Config)</DCC_ExeOutput>
+        <SanitizedProjectName>Json4DTests</SanitizedProjectName>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_1)'!=''">
+        <DCC_Define>DEBUG;$(DCC_Define)</DCC_Define>
+        <DCC_Optimize>false</DCC_Optimize>
+        <DCC_GenerateStackFrames>true</DCC_GenerateStackFrames>
+        <DCC_RangeChecking>true</DCC_RangeChecking>
+        <DCC_IntegerOverflowCheck>true</DCC_IntegerOverflowCheck>
+        <DCC_LocalDebugSymbols>true</DCC_LocalDebugSymbols>
+        <DCC_SymbolReferenceInfo>2</DCC_SymbolReferenceInfo>
+        <DCC_DebugInformation>2</DCC_DebugInformation>
+        <DCC_DebugDCUs>true</DCC_DebugDCUs>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_1_Win32)'!=''">
+        <BT_BuildType>Debug</BT_BuildType>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Cfg_2)'!=''">
+        <DCC_Define>RELEASE;$(DCC_Define)</DCC_Define>
+        <DCC_Optimize>true</DCC_Optimize>
+        <DCC_GenerateStackFrames>false</DCC_GenerateStackFrames>
+        <DCC_RangeChecking>false</DCC_RangeChecking>
+        <DCC_IntegerOverflowCheck>false</DCC_IntegerOverflowCheck>
+        <DCC_LocalDebugSymbols>false</DCC_LocalDebugSymbols>
+        <DCC_SymbolReferenceInfo>0</DCC_SymbolReferenceInfo>
+        <DCC_DebugInformation>0</DCC_DebugInformation>
+        <DCC_DebugDCUs>false</DCC_DebugDCUs>
+    </PropertyGroup>
+    <ItemGroup>
+        <DelphiCompile Include="$(MainSource)">
+            <MainSource>MainSource</MainSource>
+        </DelphiCompile>
+        <DCCReference Include="Application\Json4D.Tests.Application.TJsonValueTest.pas"/>
+        <DCCReference Include="Application\Json4D.Tests.Application.BuilderTest.pas"/>
+        <DCCReference Include="Application\Json4D.Tests.Application.InterfaceProxyTest.pas"/>
+        <DCCReference Include="Infrastructure\Json4D.Tests.Infrastructure.JsonParserTest.pas"/>
+        <DCCReference Include="Infrastructure\Json4D.Tests.Infrastructure.JsonPathIndexTest.pas"/>
+        <DCCReference Include="Infrastructure\Json4D.Tests.Infrastructure.ArchitectureRegressionTest.pas"/>
+        <DCCReference Include="Performance\Json4D.Tests.Performance.BenchmarkTest.pas"/>
+        <DCCReference Include="UI\Json4D.Tests.UI.VisualLogger.pas"/>
+        <DCCReference Include="UI\Json4D.Tests.UI.MainForm.pas">
+            <Form>frmTestRunner</Form>
+        </DCCReference>
+        <BuildConfiguration Include="Base">
+            <Key>Base</Key>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Debug">
+            <Key>Cfg_1</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+        <BuildConfiguration Include="Release">
+            <Key>Cfg_2</Key>
+            <CfgParent>Base</CfgParent>
+        </BuildConfiguration>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Delphi.Personality.12</Borland.Personality>
+        <Borland.ProjectType>Application</Borland.ProjectType>
+        <BorlandProject>
+            <Delphi.Personality>
+                <Source>
+                    <Source Name="MainSource">Json4D.Tests.dpr</Source>
+                </Source>
+            </Delphi.Personality>
+            <Platforms>
+                <Platform value="Win32">True</Platform>
+                <Platform value="Win64">False</Platform>
+            </Platforms>
+        </BorlandProject>
+        <ProjectFileVersion>12</ProjectFileVersion>
+    </ProjectExtensions>
+    <Import Project="$(BDS)\Bin\CodeGear.Delphi.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Delphi.Targets')"/>
+    <Import Project="$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj" Condition="Exists('$(APPDATA)\Embarcadero\$(BDSAPPDATABASEDIR)\$(PRODUCTVERSION)\UserTools.proj')"/>
+</Project>

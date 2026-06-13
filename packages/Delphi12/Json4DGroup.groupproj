@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{F8A4E6B3-5C2D-4A7F-B8E1-9D3C2F1A4E5B}</ProjectGuid>
+        <Config Condition="'$(Config)'==''">Release</Config>
+        <Platform Condition="'$(Platform)'==''">Win32</Platform>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="Json4D.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="dclJson4D.dproj">
+            <Dependencies>Json4D.dproj</Dependencies>
+        </Projects>
+        <Projects Include="..\..\samples\BasicUsage\BasicUsage.dproj">
+            <Dependencies>Json4D</Dependencies>
+        </Projects>
+        <Projects Include="..\..\samples\Benchmark\Benchmark.dproj">
+            <Dependencies>Json4D</Dependencies>
+        </Projects>
+        <Projects Include="..\..\samples\CompiledPath\CompiledPath.dproj">
+            <Dependencies>Json4D</Dependencies>
+        </Projects>
+        <Projects Include="..\..\samples\FormUsage\FormUsage.dproj">
+            <Dependencies>Json4D</Dependencies>
+        </Projects>
+        <Projects Include="..\..\samples\SafeRead\SafeRead.dproj">
+            <Dependencies>Json4D</Dependencies>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="Json4D">
+        <MSBuild Projects="Json4D.dproj"/>
+    </Target>
+    <Target Name="Json4D:Clean">
+        <MSBuild Projects="Json4D.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Json4D:Make">
+        <MSBuild Projects="Json4D.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="dclJson4D">
+        <MSBuild Projects="dclJson4D.dproj"/>
+    </Target>
+    <Target Name="dclJson4D:Clean">
+        <MSBuild Projects="dclJson4D.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="dclJson4D:Make">
+        <MSBuild Projects="dclJson4D.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicUsage">
+        <MSBuild Projects="..\..\samples\BasicUsage\BasicUsage.dproj"/>
+    </Target>
+    <Target Name="BasicUsage:Clean">
+        <MSBuild Projects="..\..\samples\BasicUsage\BasicUsage.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicUsage:Make">
+        <MSBuild Projects="..\..\samples\BasicUsage\BasicUsage.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Benchmark">
+        <MSBuild Projects="..\..\samples\Benchmark\Benchmark.dproj"/>
+    </Target>
+    <Target Name="Benchmark:Clean">
+        <MSBuild Projects="..\..\samples\Benchmark\Benchmark.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="Benchmark:Make">
+        <MSBuild Projects="..\..\samples\Benchmark\Benchmark.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="CompiledPath">
+        <MSBuild Projects="..\..\samples\CompiledPath\CompiledPath.dproj"/>
+    </Target>
+    <Target Name="CompiledPath:Clean">
+        <MSBuild Projects="..\..\samples\CompiledPath\CompiledPath.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="CompiledPath:Make">
+        <MSBuild Projects="..\..\samples\CompiledPath\CompiledPath.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="FormUsage">
+        <MSBuild Projects="..\..\samples\FormUsage\FormUsage.dproj"/>
+    </Target>
+    <Target Name="FormUsage:Clean">
+        <MSBuild Projects="..\..\samples\FormUsage\FormUsage.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FormUsage:Make">
+        <MSBuild Projects="..\..\samples\FormUsage\FormUsage.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="SafeRead">
+        <MSBuild Projects="..\..\samples\SafeRead\SafeRead.dproj"/>
+    </Target>
+    <Target Name="SafeRead:Clean">
+        <MSBuild Projects="..\..\samples\SafeRead\SafeRead.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="SafeRead:Make">
+        <MSBuild Projects="..\..\samples\SafeRead\SafeRead.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="Json4D;dclJson4D;BasicUsage;Benchmark;CompiledPath;FormUsage;SafeRead"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="Json4D:Clean;dclJson4D:Clean;BasicUsage:Clean;Benchmark:Clean;CompiledPath:Clean;FormUsage:Clean;SafeRead:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="Json4D:Make;dclJson4D:Make;BasicUsage:Make;Benchmark:Make;CompiledPath:Make;FormUsage:Make;SafeRead:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Common.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Common.Targets')"/>
+</Project>
